@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #C8102E;
+  --color-primary-dark: #A00D25;
+  --color-secondary: #FFCD00;
+  --color-dark: #1A1A1A;
+  --color-light: #F8F9FA;
+
+  --font-sans: 'Outfit', 'Inter', system-ui, sans-serif;
+
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-light text-dark font-sans;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative overflow-hidden bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 inline-block;
+  }
+
+  .btn-primary::after {
+    content: '';
+    @apply absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-25deg] transition-all duration-500;
+  }
+
+  .btn-primary:hover::after {
+    @apply left-[100%];
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold text-center mb-12 relative pb-4 tracking-tight;
+  }
+
+  .section-title::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-20 h-1.5 bg-primary rounded-full;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/30 shadow-glass rounded-3xl p-8;
+  }
+
+  .text-glow {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .hero-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-[#ff4d4d] to-secondary;
+  }
+}
+
+@keyframes pulse-soft {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.4);
+  }
+
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(200, 16, 46, 0);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(200, 16, 46, 0);
+  }
+}
+
+@keyframes slow-zoom {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s infinite;
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 20s infinite alternate linear;
+}
